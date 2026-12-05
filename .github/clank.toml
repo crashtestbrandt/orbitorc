@@ -1,0 +1,43 @@
+# Opts this repository in to donated work from clank@home.
+# Format: https://github.com/crashtestbrandt/clankathome/blob/main/docs/manifest.md
+# Delete this file to opt out.
+schema = 1
+
+[project]
+summary = "Network orchestration for multiplayer games, at indie scale. Elixir"
+contact = "@crashtestbrandt"
+
+[policy]
+max_open_prs = 1
+claim_ttl_hours = 24
+max_attempts = 2
+
+[agent]
+instructions = """
+CLAUDE.md is the authority on this repository; read it first and follow it. This is a Mix umbrella with its apps
+under apps/. Keep changes minimal.
+Pull request titles follow `<type>(<area>) <plain description>`, where type is one of feat, fix, perf, refactor,
+docs, test, build, chore, and area is the part of the system the change lands in (manifest, agent, run, fleet, web,
+api, release, ci). The title is quoted in release notes.
+Write the pull request description as short bullets, stating plainly what changed and what it now does.
+"""
+setup = ["MIX_ENV=test mix deps.get"]
+check = [
+  "MIX_ENV=test mix compile --warnings-as-errors",
+  "MIX_ENV=test mix format --check-formatted",
+  "cd apps/orbitorc && MIX_ENV=test mix test",
+  "cd apps/orbitorc_agent && MIX_ENV=test mix test",
+  "cd apps/orbitorc_web && MIX_ENV=test mix test",
+  "cd apps/orbitorc_cli && MIX_ENV=test mix test",
+]
+network = ["hex.pm", "repo.hex.pm", "builds.hex.pm"]
+
+[paths]
+deny = ["LICENSE*", "CHANGELOG.md", "VERSION", ".github/**", "install/**", "mix.lock"]
+
+[work.fix]
+max_diff_lines = 300
+
+[work.triage]
+
+[work.review]
