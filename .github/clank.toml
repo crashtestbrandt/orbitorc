@@ -30,7 +30,7 @@ check = [
   "cd apps/orbitorc_web && MIX_ENV=test mix test",
   "cd apps/orbitorc_cli && MIX_ENV=test mix test",
 ]
-network = ["hex.pm", "repo.hex.pm", "builds.hex.pm"]
+network = ["hex.pm", "repo.hex.pm", "builds.hex.pm", "github.com"]
 
 [paths]
 deny = ["LICENSE*", "CHANGELOG.md", "VERSION", ".github/**", "install/**", "mix.lock"]
